@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLADIATOR | Private Fitness & Recovery Sanctuary</title>
+    
+    <!-- Google Fonts: Cinzel & Cormorant Garamond (Serif Display) + Plus Jakarta Sans (Modern UI Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0A0C',
+                        charcoal: '#141417',
+                        'charcoal-light': '#1C1C21',
+                        gold: {
+                            DEFAULT: '#C9A84C',
+                            light: '#E3C776',
+                            dark: '#9E7F2F',
+                            hairline: 'rgba(201, 168, 76, 0.2)',
+                            glow: 'rgba(201, 168, 76, 0.12)',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        editorial: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle aesthetics & scrollbars */
+        body {
+            background-color: #0A0A0C;
+            color: #F3F2EE;
+            overflow-x: hidden;
+        }
+
+        /* Crisp Hairline Gold Border Utilities */
+        .border-gold-hairline {
+            border-color: rgba(201, 168, 76, 0.2);
+        }
+        .border-white-hairline {
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Brushed Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #E6CE85 0%, #C9A84C 50%, #9E7F2F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Luxury Card Hover Effect */
+        .luxury-card {
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, box-shadow 0.45s ease;
+        }
+        .luxury-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(201, 168, 76, 0.45);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(201, 168, 76, 0.12);
+        }
+
+        /* Button Gold Sheen Animation */
+        .btn-gold {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-20deg);
+            transition: 0.6s;
+        }
+        .btn-gold:hover::after {
+            left: 150%;
+        }
+
+        /* Smooth Fade In for Tabs */
+        .fade-panel {
+            animation: fadePanel 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadePanel {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0A0C; }
+        ::-webkit-scrollbar-thumb { background: #2A2A30; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C9A84C; }
+
+        /* Glass Navbar when scrolled */
+        .nav-scrolled {
+            background-color: rgba(10, 10, 12, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- =================================================================
+         1. STICKY NAVIGATION BAR
+    ================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 md:h-24 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <a href="#" class="flex items-center gap-3 group">
+                <!-- Minimalist inline SVG Laurel/Shield Emblem -->
+                <svg class="w-7 h-7 text-gold transition-transform duration-500 group-hover:scale-105" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M16 3L26 7.5V15.5C26 22.5 21.5 27.5 16 29.5C10.5 27.5 6 22.5 6 15.5V7.5L16 3Z"/>
+                    <path d="M16 8V24M11 13L16 10L21 13"/>
+                </svg>
+                <span class="font-serif text-xl md:text-2xl tracking-[0.28em] font-medium text-white group-hover:text-gold-light transition-colors">
+                    GLADIATOR
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-10">
+                <a href="#philosophy" class="text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-gold transition-colors">Philosophy</a>
+                <a href="#sanctuaries" class="text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-gold transition-colors">Sanctuaries</a>
+                <a href="#membership" class="text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-gold transition-colors">Membership</a>
+                <a href="#concierge" class="text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-gold transition-colors">Concierge</a>
+            </nav>
+
+            <!-- CTA + Mobile Menu Button -->
+            <div class="flex items-center gap-4">
+                <button onclick="openModal('IMPERATOR', 'membership')" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-gold border border-gold/50 hover:bg-gold hover:text-obsidian transition-all duration-300 rounded-sm btn-gold">
+                    Apply for Membership
+                </button>
+                
+                <!-- Mobile Hamburger Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 text-neutral-300 hover:text-gold transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-down Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal/95 backdrop-blur-xl border-b border-gold-hairline">
+            <div class="px-6 py-8 flex flex-col gap-5">
+                <a href="#philosophy" class="mobile-link text-xs uppercase tracking-[0.22em] text-neutral-200 hover:text-gold py-1">Philosophy</a>
+                <a href="#sanctuaries" class="mobile-link text-xs uppercase tracking-[0.22em] text-neutral-200 hover:text-gold py-1">Sanctuaries</a>
+                <a href="#membership" class="mobile-link text-xs uppercase tracking-[0.22em] text-neutral-200 hover:text-gold py-1">Membership</a>
+                <a href="#concierge" class="mobile-link text-xs uppercase tracking-[0.22em] text-neutral-200 hover:text-gold py-1">Concierge</a>
+                <button onclick="openModal('IMPERATOR', 'membership')" class="mt-2 w-full py-3.5 text-xs uppercase tracking-[0.2em] text-obsidian bg-gold font-medium rounded-sm">
+                    Apply for Membership
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================
+         2. FULL-VIEWPORT HERO SECTION
+    ================================================================== -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Image with Dark Editorial Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2070&q=80" 
+                onerror="this.src='https://placehold.co/1920x1080/0A0A0C/C9A84C?text=GLADIATOR'"
+                alt="Gladiator Private Gym Sanctuary" 
+                class="w-full h-full object-cover object-center opacity-40 scale-105"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/65 to-obsidian"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-transparent to-obsidian/90"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-3 mb-8 px-4 py-1.5 rounded-full border border-gold-hairline bg-charcoal/50 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold-light">Founding Memberships Open</span>
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-[0.1em] text-white leading-[1.08] mb-7">
+                Forge Your <span class="text-gold-gradient block sm:inline">Legacy</span>
+            </h1>
+
+            <p class="font-editorial text-xl sm:text-2xl md:text-[26px] text-neutral-300 max-w-2xl mx-auto leading-relaxed mb-12 font-light">
+                An invitation-only athletic sanctuary uniting custom-forged strength arenas, thermal recovery suites, and private master coaching.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                <a href="#membership" class="w-full sm:w-auto px-9 py-4 bg-gold text-obsidian text-xs uppercase tracking-[0.22em] font-semibold hover:bg-gold-light transition-all duration-300 rounded-sm btn-gold">
+                    Explore Memberships
+                </a>
+                <button onclick="openModal('IMPERATOR', 'tour')" class="w-full sm:w-auto px-9 py-4 bg-transparent border border-white/25 hover:border-gold text-white hover:text-gold text-xs uppercase tracking-[0.22em] font-medium transition-all duration-300 rounded-sm">
+                    Book a Private Tour
+                </button>
+            </div>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+            <span class="text-[9px] uppercase tracking-[0.3em] text-gold">Scroll</span>
+            <div class="w-px h-10 bg-gradient-to-b from-gold to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         3. BRAND PHILOSOPHY / PILLARS
+    ================================================================== -->
+    <section id="philosophy" class="py-24 md:py-32 px-6 relative border-t border-white-hairline">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-gold mb-4">The Philosophy</p>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] text-white mb-6">
+                    Discipline Elevated to Art
+                </h2>
+                <div class="w-16 h-px bg-gold/60 mx-auto mb-6"></div>
+                <p class="text-neutral-400 text-sm sm:text-base leading-relaxed font-light">
+                    Every detail inside Gladiator is engineered for unhurried focus. Capped at 350 founding members to guarantee absolute serenity, zero wait times, and concierge-level precision.
+                </p>
+            </div>
+
+            <!-- 3-Column Pillars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-charcoal border border-gold-hairline p-10 rounded-sm luxury-card flex flex-col">
+                    <div class="w-12 h-12 rounded-sm border border-gold/30 flex items-center justify-center mb-8 text-gold bg-obsidian/50">
+                        <!-- Custom Line Icon: Strength / Barbell -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl tracking-[0.12em] text-white mb-4">Bespoke Strength</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed font-light flex-grow">
+                        Train on custom-milled Italian biomechanics and calibrated competition iron set within acoustically damped obsidian walls and dramatic architectural lighting.
+                    </p>
+                    <span class="mt-8 text-[10px] uppercase tracking-[0.25em] text-gold/80">01 / Iron Arena</span>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-charcoal border border-gold-hairline p-10 rounded-sm luxury-card flex flex-col">
+                    <div class="w-12 h-12 rounded-sm border border-gold/30 flex items-center justify-center mb-8 text-gold bg-obsidian/50">
+                        <!-- Custom Line Icon: Thermal / Flame & Drop -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.5C12 2.5 5.5 9.2 5.5 14.5a6.5 6.5 0 0013 0C18.5 9.2 12 2.5 12 2.5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3 3 0 003-3c0-1.6-3-5-3-5s-3 3.4-3 5a3 3 0 003 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl tracking-[0.12em] text-white mb-4">Thermal Recovery</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed font-light flex-grow">
+                        Restore your nervous system with clinical-grade whole-body cryotherapy, ozone-purified cold plunges at 3°C, Himalayan salt steam rooms, and infrared suites.
+                    </p>
+                    <span class="mt-8 text-[10px] uppercase tracking-[0.25em] text-gold/80">02 / The Thermae</span>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-charcoal border border-gold-hairline p-10 rounded-sm luxury-card flex flex-col">
+                    <div class="w-12 h-12 rounded-sm border border-gold/30 flex items-center justify-center mb-8 text-gold bg-obsidian/50">
+                        <!-- Custom Line Icon: Shield / Sanctuary -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L4 7v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V7l-8-4z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.75 1.75 3.75-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl tracking-[0.12em] text-white mb-4">Private Sanctuary</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed font-light flex-grow">
+                        Experience total discretion with private valet arrival, bespoke linen locker suites, daily laundry service, organic recovery elixirs, and executive lounges.
+                    </p>
+                    <span class="mt-8 text-[10px] uppercase tracking-[0.25em] text-gold/80">03 / Concierge</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         4. INTERACTIVE MEMBERSHIP TIERS
+    ================================================================== -->
+    <section id="membership" class="py-24 md:py-32 px-6 bg-[#0D0D10] border-t border-white-hairline">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-gold mb-4">Membership Tiers</p>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] text-white mb-6">
+                    Select Your Standing
+                </h2>
+                <p class="text-neutral-400 text-sm sm:text-base font-light">
+                    All memberships are subject to review by our Membership Director to preserve the caliber of our community.
+                </p>
+            </div>
+
+            <!-- Billing Toggle (Monthly / Annual) -->
+            <div class="flex items-center justify-center mb-16">
+                <div class="inline-flex items-center p-1.5 bg-charcoal border border-gold-hairline rounded-full">
+                    <button id="toggle-monthly" onclick="setBilling('monthly')" class="px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full transition-all duration-300 text-obsidian bg-gold font-medium">
+                        Monthly
+                    </button>
+                    <button id="toggle-annual" onclick="setBilling('annual')" class="px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full transition-all duration-300 text-neutral-300 hover:text-white flex items-center gap-2">
+                        Annual
+                        <span class="hidden sm:inline-block text-[9px] tracking-[0.12em] px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">
+                            2 Months Complimentary
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Badge for Annual -->
+            <div class="sm:hidden text-center -mt-12 mb-12">
+                <span class="text-[10px] uppercase tracking-[0.15em] text-gold">Annual saves 2 complimentary months</span>
+            </div>
+
+            <!-- 3 Membership Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- TIER 1: CENTURION -->
+                <div class="bg-charcoal border border-white-hairline rounded-sm p-8 sm:p-10 flex flex-col luxury-card">
+                    <div class="mb-8">
+                        <p class="text-[10px] uppercase tracking-[0.28em] text-neutral-400 mb-2">Foundation Access</p>
+                        <h3 class="font-serif text-2xl sm:text-3xl tracking-[0.12em] text-white">CENTURION</h3>
+                    </div>
+
+                    <div class="mb-8 pb-8 border-b border-white-hairline">
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-serif text-4xl text-white tracking-wider" data-monthly="$450" data-annual="$375" id="price-centurion">$450</span>
+                            <span class="text-xs uppercase tracking-[0.15em] text-neutral-400">/ month</span>
+                        </div>
+                        <p class="text-xs text-neutral-500 mt-2" id="billing-note-centurion">Billed monthly • Initiation fee applies</p>
+                    </div>
+
+                    <ul class="space-y-4 mb-10 flex-grow text-sm text-neutral-300 font-light">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Full access to The Iron Arena & Cardio Deck</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Bespoke Locker Suite & Eucalyptus Towels</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Quarterly Biomechanical Assessment</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>2 Guest Passes per Quarter</span>
+                        </li>
+                    </ul>
+
+                    <button onclick="openModal('CENTURION', 'membership')" class="w-full py-3.5 border border-gold/40 text-gold hover:bg-gold hover:text-obsidian text-xs uppercase tracking-[0.2em] transition-all duration-300 rounded-sm">
+                        Request Invitation
+                    </button>
+                </div>
+
+                <!-- TIER 2: IMPERATOR (Signature Highlighted) -->
+                <div class="relative bg-gradient-to-b from-[#1A1814] to-charcoal border border-gold/60 rounded-sm p-8 sm:p-10 flex flex-col luxury-card shadow-[0_0_40px_-15px_rgba(201,168,76,0.2)]">
+                    <!-- Signature Badge -->
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-gold text-obsidian text-[10px] font-semibold uppercase tracking-[0.25em] rounded-full whitespace-nowrap">
+                        Signature Tier
+                    </div>
+
+                    <div class="mb-8 pt-2">
+                        <p class="text-[10px] uppercase tracking-[0.28em] text-gold mb-2">All-Club & Recovery</p>
+                        <h3 class="font-serif text-2xl sm:text-3xl tracking-[0.12em] text-white">IMPERATOR</h3>
+                    </div>
+
+                    <div class="mb-8 pb-8 border-b border-gold-hairline">
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-serif text-4xl text-gold-light tracking-wider" data-monthly="$850" data-annual="$708" id="price-imperator">$850</span>
+                            <span class="text-xs uppercase tracking-[0.15em] text-neutral-400">/ month</span>
+                        </div>
+                        <p class="text-xs text-neutral-400 mt-2" id="billing-note-imperator">Billed monthly • Most selected standing</p>
+                    </div>
+
+                    <ul class="space-y-4 mb-10 flex-grow text-sm text-neutral-200 font-light">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Everything in Centurion Membership</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Unlimited Access to The Thermae (Cryo, Plunge, Sauna)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>2 Private Coaching Sessions per Month</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Private Lounge & Organic Recovery Bar Credit</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Overnight Laundry & Dedicated Garment Locker</span>
+                        </li>
+                    </ul>
+
+                    <button onclick="openModal('IMPERATOR', 'membership')" class="w-full py-3.5 bg-gold text-obsidian hover:bg-gold-light text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300 rounded-sm btn-gold">
+                        Request Invitation
+                    </button>
+                </div>
+
+                <!-- TIER 3: SOVEREIGN -->
+                <div class="bg-charcoal border border-white-hairline rounded-sm p-8 sm:p-10 flex flex-col luxury-card">
+                    <div class="mb-8">
+                        <p class="text-[10px] uppercase tracking-[0.28em] text-neutral-400 mb-2">Bespoke All-Inclusive</p>
+                        <h3 class="font-serif text-2xl sm:text-3xl tracking-[0.12em] text-white">SOVEREIGN</h3>
+                    </div>
+
+                    <div class="mb-8 pb-8 border-b border-white-hairline">
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-serif text-4xl text-white tracking-wider" data-monthly="$1,900" data-annual="$1,583" id="price-sovereign">$1,900</span>
+                            <span class="text-xs uppercase tracking-[0.15em] text-neutral-400">/ month</span>
+                        </div>
+                        <p class="text-xs text-neutral-500 mt-2" id="billing-note-sovereign">Billed monthly • Strictly limited to 25 members</p>
+                    </div>
+
+                    <ul class="space-y-4 mb-10 flex-grow text-sm text-neutral-300 font-light">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Everything in Imperator Membership</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Dedicated Master Coach (Unlimited Programming)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Private Training Suite Access upon reservation</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Complimentary Private Valet & Car Detailing</span>
+                        </li>
+                    </ul>
+
+                    <button onclick="openModal('SOVEREIGN', 'membership')" class="w-full py-3.5 border border-gold/40 text-gold hover:bg-gold hover:text-obsidian text-xs uppercase tracking-[0.2em] transition-all duration-300 rounded-sm">
+                        Request Invitation
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         5. SIGNATURE SPACES & AMENITIES (INTERACTIVE TABS)
+    ================================================================== -->
+    <section id="sanctuaries" class="py-24 md:py-32 px-6 border-t border-white-hairline">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header + Tab Switcher -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.3em] text-gold mb-4">The Sanctuaries</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] text-white">
+                        Curated Environments
+                    </h2>
+                </div>
+
+                <!-- Interactive Tabs -->
+                <div class="flex flex-wrap gap-2 sm:gap-4 border-b border-white-hairline pb-2">
+                    <button onclick="switchSanctuary('iron')" id="tab-iron" class="sanctuary-tab pb-2.5 px-2 text-xs uppercase tracking-[0.2em] text-gold border-b-2 border-gold transition-all">
+                        01. The Iron Arena
+                    </button>
+                    <button onclick="switchSanctuary('thermae')" id="tab-thermae" class="sanctuary-tab pb-2.5 px-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white border-b-2 border-transparent transition-all">
+                        02. The Thermae
+                    </button>
+                    <button onclick="switchSanctuary('lounge')" id="tab-lounge" class="sanctuary-tab pb-2.5 px-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white border-b-2 border-transparent transition-all">
+                        03. Private Lounge
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content Container -->
+            <div class="bg-charcoal border border-gold-hairline rounded-sm overflow-hidden">
+                <!-- Panel 1: Iron Arena -->
+                <div id="panel-iron" class="sanctuary-panel grid grid-cols-1 lg:grid-cols-12 fade-panel">
+                    <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[480px]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1400&q=80" 
+                            onerror="this.src='https://placehold.co/900x600/141417/C9A84C?text=The+Iron+Arena'"
+                            alt="The Iron Arena" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-charcoal/80"></div>
+                    </div>
+                    <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center">
+                        <span class="text-[10px] uppercase tracking-[0.28em] text-gold mb-3">Strength & Conditioning</span>
+                        <h3 class="font-serif text-3xl tracking-[0.08em] text-white mb-5">The Iron Arena</h3>
+                        <p class="text-neutral-300 text-sm leading-relaxed font-light mb-8">
+                            Spanning 14,000 square feet of monolithic obsidian stone and warm walnut accents, The Iron Arena houses bespoke Italian selectorized machines, solid brass knurled dumbbells, and six Olympic lifting platforms.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 pt-6 border-t border-white-hairline text-xs">
+                            <div>
+                                <p class="text-gold font-serif text-lg mb-1">14,000</p>
+                                <p class="text-neutral-400 uppercase tracking-[0.15em] text-[10px]">Square Feet</p>
+                            </div>
+                            <div>
+                                <p class="text-gold font-serif text-lg mb-1">Panatta</p>
+                                <p class="text-neutral-400 uppercase tracking-[0.15em] text-[10px]">Custom Italian Spec</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: The Thermae -->
+                <div id="panel-thermae" class="sanctuary-panel hidden grid grid-cols-1 lg:grid-cols-12 fade-panel">
+                    <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[480px]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=80" 
+                            onerror="this.src='https://placehold.co/900x600/141417/C9A84C?text=The+Thermae'"
+                            alt="The Thermae Recovery Suite" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-charcoal/80"></div>
+                    </div>
+                    <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center">
+                        <span class="text-[10px] uppercase tracking-[0.28em] text-gold mb-3">Contrast Therapy & Longevity</span>
+                        <h3 class="font-serif text-3xl tracking-[0.08em] text-white mb-5">The Thermae</h3>
+                        <p class="text-neutral-300 text-sm leading-relaxed font-light mb-8">
+                            Inspired by ancient Roman bathhouses and refined with modern sports science. Transition seamlessly between -110°C whole-body cryotherapy, dual marble cold plunges, and full-spectrum cedar infrared saunas.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 pt-6 border-t border-white-hairline text-xs">
+                            <div>
+                                <p class="text-gold font-serif text-lg mb-1">3°C / 92°C</p>
+                                <p class="text-neutral-400 uppercase tracking-[0.15em] text-[10px]">Plunge & Dry Sauna</p>
+                            </div>
+                            <div>
+                                <p class="text-gold font-serif text-lg mb-1">Cryo</p>
+                                <p class="text-neutral-400 uppercase tracking-[0.15em] text-[10px]">Medical Grade Chamber</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Private Lounge -->
+                <div id="panel-lounge" class="sanctuary-panel hidden grid grid-cols-1 lg:grid-cols-12 fade-panel">
+                    <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[480px]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80" 
+                            onerror="this.src='https://placehold.co/900x600/141417/C9A84C?text=Private+Lounge'"
+                            alt="The Private Lounge" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-charcoal/80"></div>
+                    </div>
+                    <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center">
+                        <span class="text-[10px] uppercase tracking-[0.28em] text-gold mb-3">Fuel & Executive Focus</span>
+                        <h3 class="font-serif text-3xl tracking-[0.08em] text-white mb-5">The Private Lounge</h3>
+                        <p class="text-neutral-300 text-sm leading-relaxed font-light mb-8">
+                            Conduct morning calls from sound-insulated leather booths while enjoying bespoke post-training nutrition crafted by our resident chef—from adaptogenic espressos to grass-fed protein elixirs.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 pt-6 border-t border-white-hairline text-xs">
+                            <div>
+                                <p class="text-gold font-serif text-lg mb-1">Organic</p>
+                                <p class="text-neutral-400 uppercase tracking-[0.15em] text-[10px]">Recovery Elixir Bar</p>
+                            </div>
+                            <div>
+                                <p class="text-gold font-serif text-lg mb-1">Private</p>
+                                <p class="text-neutral-400 uppercase tracking-[0.15em] text-[10px]">Acoustic Suites</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         6. MEMBER VOICES / TESTIMONIALS
+    ================================================================== -->
+    <section class="py-24 px-6 bg-[#0D0D10] border-t border-white-hairline">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-gold mb-3">Founding Members</p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.08em] text-white">Quiet Authority</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Quote 1 -->
+                <blockquote class="border border-gold-hairline bg-charcoal/60 p-8 sm:p-10 rounded-sm flex flex-col justify-between">
+                    <p class="font-editorial italic text-xl sm:text-2xl text-neutral-200 leading-relaxed mb-8">
+                        “Gladiator is the only athletic club I’ve stepped into that feels genuinely restorative rather than chaotic. The Iron Arena at 6 AM is pure discipline.”
+                    </p>
+                    <footer class="flex items-center gap-4 pt-5 border-t border-white-hairline">
+                        <div class="w-10 h-10 rounded-full border border-gold/40 bg-obsidian flex items-center justify-center font-serif text-gold text-sm">
+                            AK
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-[0.2em] text-white font-medium">Vikramaditya Kapoor</div>
+                            <div class="text-[11px] text-neutral-400">Managing Partner • Sovereign Member</div>
+                        </div>
+                    </footer>
+                </blockquote>
+
+                <!-- Quote 2 -->
+                <blockquote class="border border-gold-hairline bg-charcoal/60 p-8 sm:p-10 rounded-sm flex flex-col justify-between">
+                    <p class="font-editorial italic text-xl sm:text-2xl text-neutral-200 leading-relaxed mb-8">
+                        “Between the private coaching precision and The Thermae contrast suite, my energy and recovery have never been higher. Worth every single moment.”
+                    </p>
+                    <footer class="flex items-center gap-4 pt-5 border-t border-white-hairline">
+                        <div class="w-10 h-10 rounded-full border border-gold/40 bg-obsidian flex items-center justify-center font-serif text-gold text-sm">
+                            ER
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-[0.2em] text-white font-medium">Elena Rostova</div>
+                            <div class="text-[11px] text-neutral-400">Architectural Director • Imperator Member</div>
+                        </div>
+                    </footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         8. SOPHISTICATED FOOTER
+    ================================================================== -->
+    <footer id="concierge" class="bg-obsidian border-t border-gold-hairline pt-20 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white-hairline">
+                <!-- Brand Info -->
+                <div class="md:col-span-5">
+                    <a href="#" class="inline-flex items-center gap-3 mb-6">
+                        <svg class="w-6 h-6 text-gold" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <path d="M16 3L26 7.5V15.5C26 22.5 21.5 27.5 16 29.5C10.5 27.5 6 22.5 6 15.5V7.5L16 3Z"/>
+                            <path d="M16 8V24M11 13L16 10L21 13"/>
+                        </svg>
+                        <span class="font-serif text-xl tracking-[0.28em] text-white">GLADIATOR</span>
+                    </a>
+                    <p class="text-neutral-400 text-sm leading-relaxed font-light max-w-sm mb-6">
+                        An invitation-only strength and recovery sanctuary crafted for those who pursue excellence without compromise.
+                    </p>
+                    <button onclick="openModal('IMPERATOR', 'tour')" class="text-xs uppercase tracking-[0.22em] text-gold hover:text-gold-light border-b border-gold/40 pb-1 transition-colors">
+                        Schedule a Private Visit →
+                    </button>
+                </div>
+
+                <!-- Hours -->
+                <div class="md:col-span-3">
+                    <h4 class="text-[10px] uppercase tracking-[0.28em] text-gold mb-5">Hours of Operation</h4>
+                    <ul class="space-y-3 text-sm text-neutral-400 font-light">
+                        <li class="flex justify-between">
+                            <span>Mon – Fri</span>
+                            <span class="text-neutral-200">5:00 AM – 11:00 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Saturday</span>
+                            <span class="text-neutral-200">6:00 AM – 10:00 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sunday</span>
+                            <span class="text-neutral-200">7:00 AM – 9:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Concierge Contact -->
+                <div class="md:col-span-4">
+                    <h4 class="text-[10px] uppercase tracking-[0.28em] text-gold mb-5">Membership Concierge</h4>
+                    <ul class="space-y-3 text-sm text-neutral-300 font-light">
+                        <li>Jubilee Hills, Road No. 36, Hyderabad</li>
+                        <li><a href="mailto:concierge@gladiatorsanctuary.com" class="hover:text-gold transition-colors">concierge@gladiatorsanctuary.com</a></li>
+                        <li><span class="text-neutral-400">+91 40 6600 1984</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright Row -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500 tracking-wider">
+                <p>© 2026 GLADIATOR Private Athletic Sanctuary. All Rights Reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-gold transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-gold transition-colors">House Rules</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+         7. INTERACTIVE APPLICATION / PRIVATE TOUR MODAL
+    ================================================================== -->
+    <div id="application-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div onclick="closeModal()" class="absolute inset-0 bg-obsidian/85 backdrop-blur-md"></div>
+        
+        <!-- Modal Panel -->
+        <div class="relative w-full max-w-lg bg-charcoal border border-gold/40 rounded-sm shadow-2xl overflow-hidden z-10 fade-panel">
+            <!-- Modal Header -->
+            <div class="px-8 pt-8 pb-5 border-b border-white-hairline flex items-start justify-between">
+                <div>
+                    <p id="modal-eyebrow" class="text-[10px] uppercase tracking-[0.28em] text-gold mb-1.5">Membership Dossier</p>
+                    <h3 id="modal-title" class="font-serif text-2xl tracking-[0.1em] text-white">Request Invitation</h3>
+                </div>
+                <button onclick="closeModal()" aria-label="Close Modal" class="text-neutral-400 hover:text-gold transition-colors p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Form State -->
+            <form id="application-form" onsubmit="handleFormSubmit(event)" class="p-8 space-y-5">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-2">Full Name</label>
+                    <input type="text" required placeholder="e.g., Arjun Mehta" class="w-full bg-obsidian border border-white/15 focus:border-gold px-4 py-3 text-sm text-white placeholder-neutral-600 rounded-sm outline-none transition-colors">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-2">Email Address</label>
+                        <input type="email" required placeholder="name@domain.com" class="w-full bg-obsidian border border-white/15 focus:border-gold px-4 py-3 text-sm text-white placeholder-neutral-600 rounded-sm outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-2">Phone Number</label>
+                        <input type="tel" required placeholder="+91 98000 00000" class="w-full bg-obsidian border border-white/15 focus:border-gold px-4 py-3 text-sm text-white placeholder-neutral-600 rounded-sm outline-none transition-colors">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-2">Preferred Tier</label>
+                        <select id="tier-select" class="w-full bg-obsidian border border-white/15 focus:border-gold px-4 py-3 text-sm text-white rounded-sm outline-none transition-colors">
+                            <option value="CENTURION">CENTURION ($450/mo)</option>
+                            <option value="IMPERATOR">IMPERATOR ($850/mo)</option>
+                            <option value="SOVEREIGN">SOVEREIGN ($1,900/mo)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-2">Preferred Tour Time</label>
+                        <select class="w-full bg-obsidian border border-white/15 focus:border-gold px-4 py-3 text-sm text-white rounded-sm outline-none transition-colors">
+                            <option>Morning (7:00 AM – 11:00 AM)</option>
+                            <option>Midday (12:00 PM – 4:00 PM)</option>
+                            <option>Evening (5:00 PM – 8:00 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full mt-2 py-4 bg-gold text-obsidian hover:bg-gold-light text-xs uppercase tracking-[0.22em] font-semibold rounded-sm transition-all duration-300 btn-gold">
+                    Submit Private Application
+                </button>
+            </form>
+
+            <!-- Interactive Confirmation State -->
+            <div id="confirmation-state" class="hidden p-10 text-center">
+                <div class="w-14 h-14 mx-auto mb-6 rounded-full border border-gold/50 flex items-center justify-center text-gold bg-gold/10">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h4 class="font-serif text-2xl text-white tracking-[0.08em] mb-3">Dossier Received</h4>
+                <p class="text-sm text-neutral-300 leading-relaxed font-light mb-8">
+                    Your dossier has been received by our Membership Director. Expect a private correspondence within 24 hours to arrange your sanctuary visit.
+                </p>
+                <button onclick="closeModal()" class="px-8 py-3 border border-gold/40 text-gold hover:bg-gold hover:text-obsidian text-xs uppercase tracking-[0.2em] rounded-sm transition-colors">
+                    Return to Sanctuary
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         JAVASCRIPT INTERACTIVITY
+    ================================================================== -->
+    <script>
+        // 1. Sticky Navbar glass effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Membership Billing Toggle (Monthly vs Annual)
+        function setBilling(mode) {
+            const btnMonthly = document.getElementById('toggle-monthly');
+            const btnAnnual = document.getElementById('toggle-annual');
+
+            const prices = [
+                { id: 'price-centurion', noteId: 'billing-note-centurion', monthlyNote: 'Billed monthly • Initiation fee applies', annualNote: 'Billed annually ($4,500/yr) • 2 months free' },
+                { id: 'price-imperator', noteId: 'billing-note-imperator', monthlyNote: 'Billed monthly • Most selected standing', annualNote: 'Billed annually ($8,500/yr) • 2 months free' },
+                { id: 'price-sovereign', noteId: 'billing-note-sovereign', monthlyNote: 'Billed monthly • Strictly limited to 25 members', annualNote: 'Billed annually ($19,000/yr) • 2 months free' }
+            ];
+
+            if (mode === 'annual') {
+                btnAnnual.classList.add('bg-gold', 'text-obsidian', 'font-medium');
+                btnAnnual.classList.remove('text-neutral-300');
+                btnMonthly.classList.remove('bg-gold', 'text-obsidian', 'font-medium');
+                btnMonthly.classList.add('text-neutral-300');
+            } else {
+                btnMonthly.classList.add('bg-gold', 'text-obsidian', 'font-medium');
+                btnMonthly.classList.remove('text-neutral-300');
+                btnAnnual.classList.remove('bg-gold', 'text-obsidian', 'font-medium');
+                btnAnnual.classList.add('text-neutral-300');
+            }
+
+            prices.forEach(item => {
+                const el = document.getElementById(item.id);
+                const noteEl = document.getElementById(item.noteId);
+                el.textContent = el.getAttribute(`data-${mode}`);
+                noteEl.textContent = mode === 'annual' ? item.annualNote : item.monthlyNote;
+            });
+        }
+
+        // 4. Interactive Sanctuary Tabs
+        function switchSanctuary(tab) {
+            const tabs = ['iron', 'thermae', 'lounge'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                if (t === tab) {
+                    btn.classList.add('text-gold', 'border-gold');
+                    btn.classList.remove('text-neutral-400', 'border-transparent');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('text-gold', 'border-gold');
+                    btn.classList.add('text-neutral-400', 'border-transparent');
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. Application / Private Tour Modal Logic
+        const modal = document.getElementById('application-modal');
+        const form = document.getElementById('application-form');
+        const confirmation = document.getElementById('confirmation-state');
+        const tierSelect = document.getElementById('tier-select');
+        const modalTitle = document.getElementById('modal-title');
+        const modalEyebrow = document.getElementById('modal-eyebrow');
+
+        function openModal(tier = 'IMPERATOR', type = 'membership') {
+            // Reset view
+            form.classList.remove('hidden');
+            confirmation.classList.add('hidden');
+            form.reset();
+
+            // Pre-select tier
+            tierSelect.value = tier;
+
+            // Update heading based on trigger
+            if (type === 'tour') {
+                modalEyebrow.textContent = 'Private Sanctuary Visit';
+                modalTitle.textContent = 'Book a Private Tour';
+            } else {
+                modalEyebrow.textContent = 'Membership Dossier';
+                modalTitle.textContent = 'Request Invitation';
+            }
+
+            // Show modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            form.classList.add('hidden');
+            confirmation.classList.remove('hidden');
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
